@@ -23,3 +23,24 @@
 1. 先打开你的目标钢琴软件，在它的设置中开启 MIDI 输入（若可选端口，选择 `CloudPiano MIDI`）。
 2. 打开云弹琴，在「概览」或「演奏台」确认端口状态，可点「测试发送 C4」或直接点可视化琴键确认对方已发声。
 3. 选好曲子点播放（可开启 1.5s/3.0s 倒计时），切回钢琴软件即可自动演奏。
+
+## GitHub Actions 打包 IPA
+
+仓库内置工作流 [`.github/workflows/build-ipa.yml`](.github/workflows/build-ipa.yml)：在 `macos-15` 运行器上用最新 Xcode 编译 Release（`arm64` / iOS 15.0+）并打包成 IPA。
+
+触发方式：
+
+- **手动**：Actions → Build IPA → Run workflow，可覆盖 `PRODUCT_BUNDLE_IDENTIFIER` / 版本号 / build 号（留空用工程默认值）；
+- **打标签**：推送 `v*` 标签（如 `v1.4.4`）自动构建，并把 IPA 附加到同名 Release。
+
+产物：`CloudPiano-<版本>-<build>-unsigned.ipa`（Artifact 保留 30 天），结构为 `Payload/CloudPiano.app`，已内置 `index.bin` + `scores.qdz` 曲库。
+
+### 安装
+
+产物是**未签名 IPA**，需要自签后再装到真机：
+
+1. 用 爱思助手 / 轻松签 / Sideloadly / AltStore，配合自己的 Apple ID 或开发者证书对 IPA 重签；
+2. 设备支持巨魔商店（TrollStore）时可直接安装；
+3. 免费 Apple ID 自签有效期 7 天，开发者证书 1 年。
+
+> 当前工作流只产出未签名 IPA（无开发者证书）。若需要在 CI 内直接产出已签名的 IPA，把 `p12` 证书 + 密码 + `mobileprovision` 描述文件存入仓库 Secrets，并在工作流中追加导入钥匙串与重签步骤即可。
