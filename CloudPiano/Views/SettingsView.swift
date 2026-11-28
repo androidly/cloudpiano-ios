@@ -192,7 +192,7 @@ struct SettingsView: View {
         }
     }
 
-    private func sectionBlock<Content: View>(_ title: String, pal: GlassPalette, @ViewBuilder content: () -> Content) -> some View {
+    private func sectionBlock<Content: View>(_ title: String, pal: GlassPalette, @ViewBuilder content: @escaping () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.system(size: 12, weight: .semibold))
