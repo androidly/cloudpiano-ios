@@ -1,0 +1,358 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BA611D5030F33E5F540B26F2 /* native_crypto.c in Sources */ = {isa = PBXBuildFile; fileRef = 17B48882D2ED798690D32E90 /* native_crypto.c */; };
+		34264BD8986B39F2A6233F3C /* cp_core.c in Sources */ = {isa = PBXBuildFile; fileRef = B03D027B98E998CA70ECF0EF /* cp_core.c */; };
+		882D05803F269D4B125DD16C /* Song.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC45DE347E61AAE604BA2588 /* Song.swift */; };
+		085AC1C1CE806907FDF10E9A /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC60433D239CD9838B4309B /* AppConfig.swift */; };
+		D9ED55F0319743F5D848909E /* QdpEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C987F31C9251E0A36C6F1D /* QdpEncoder.swift */; };
+		35237F4FC560A794F5A836DD /* ScoreLib.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1D7033D4D246615D05404AD /* ScoreLib.swift */; };
+		6DE2F9ADA0D38835996BC5FF /* OssClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9709DC23EC25EC8287765BC8 /* OssClient.swift */; };
+		31660B69B963A53D8A1AA4D0 /* LibraryUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = C500D6B9810851430D0C26CD /* LibraryUpdater.swift */; };
+		04F29C0E1427D5064E47AADE /* MidiEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E832703BFFEE8255EE9C396 /* MidiEngine.swift */; };
+		E4577682B0B1406DDC7D42A7 /* PlayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6DF977F8842BD2B05B5919F /* PlayerEngine.swift */; };
+		9EF9A6054A94DDC9FEF41B3F /* PiPController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 046B259B5A55E0FA9DF159AC /* PiPController.swift */; };
+		0FAFB0F71F556355CD978895 /* GlassTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05D4D0EE6D04F0ACE294E5B /* GlassTheme.swift */; };
+		E0C46049CD1F7B0CCF5BEF52 /* CloudPianoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E908EB0B67DBD543091B46AE /* CloudPianoApp.swift */; };
+		00FC5F6B98C988FEEDE974E9 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BF248442A905E5F96D3ABA /* RootTabView.swift */; };
+		DEC28AEC56A0E347A3ED9A8D /* OverviewTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B6040167EAD5B7C3321B2F /* OverviewTabView.swift */; };
+		25397555DA1E7C6D7266AD09 /* LibraryTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87731194842887C93D9905DE /* LibraryTabView.swift */; };
+		646D875F7613B6F84236057F /* StudioTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02F3A1B6B2AC9D2B5DDEB75F /* StudioTabView.swift */; };
+		AB6F90CCA4BDF02F0DD2FE42 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BC452AFD4B51A51DAAA43A1 /* SettingsView.swift */; };
+		0570CC1ED52199906C60566B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0C568C538A97695F61DCE2F3 /* Assets.xcassets */; };
+		A4CFCA9821AEABA21580D4AC /* README_RESOURCES.txt in Resources */ = {isa = PBXBuildFile; fileRef = 06D32498388D425F22931438 /* README_RESOURCES.txt */; };
+		0DBC921BB9EF6DE31D114751 /* index.bin in Resources */ = {isa = PBXBuildFile; fileRef = B8F629CF77BB0B844AFE6FAB /* index.bin */; };
+		45D4AA670BCB807B0654B06B /* scores.qdz in Resources */ = {isa = PBXBuildFile; fileRef = 2EFEFEDB0C075A0D82D76DBA /* scores.qdz */; };
+		DA0ECD3A8024A46DE6511527 /* CoreMIDI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4AB7563A0A8027EED32570A2 /* CoreMIDI.framework */; };
+		7F094FFCE6E5D4E2A7B1114F /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A07F6C3E439A3B7059ED9D60 /* AVFoundation.framework */; };
+		38166714C1DB1B10B1D3F555 /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 673BCDABA38BD17D06C6D9FF /* AVKit.framework */; };
+		4E2A5EAC15080E215E671946 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 133F11D8F89C1F42E2A07D02 /* CoreMedia.framework */; };
+		8881989DA15589167E8C6EC7 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 240622B751E28131F6F623AC /* CoreVideo.framework */; };
+		9C7E49DCAE882A8557F3F854 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5B52662CA2A1BBFB7DB99AB8 /* MediaPlayer.framework */; };
+		2F27DC8B9F4B0E1A37E77AFD /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = B7B5544B4DC8EB646E7C3DE9 /* libz.tbd */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		17B48882D2ED798690D32E90 /* native_crypto.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "NativeCore/native_crypto.c"; sourceTree = "<group>"; };
+		B03D027B98E998CA70ECF0EF /* cp_core.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "NativeCore/cp_core.c"; sourceTree = "<group>"; };
+		BC45DE347E61AAE604BA2588 /* Song.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Model/Song.swift"; sourceTree = "<group>"; };
+		1AC60433D239CD9838B4309B /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Model/AppConfig.swift"; sourceTree = "<group>"; };
+		72C987F31C9251E0A36C6F1D /* QdpEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Model/QdpEncoder.swift"; sourceTree = "<group>"; };
+		E1D7033D4D246615D05404AD /* ScoreLib.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Model/ScoreLib.swift"; sourceTree = "<group>"; };
+		9709DC23EC25EC8287765BC8 /* OssClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Net/OssClient.swift"; sourceTree = "<group>"; };
+		C500D6B9810851430D0C26CD /* LibraryUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Net/LibraryUpdater.swift"; sourceTree = "<group>"; };
+		6E832703BFFEE8255EE9C396 /* MidiEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioMIDI/MidiEngine.swift"; sourceTree = "<group>"; };
+		A6DF977F8842BD2B05B5919F /* PlayerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioMIDI/PlayerEngine.swift"; sourceTree = "<group>"; };
+		046B259B5A55E0FA9DF159AC /* PiPController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioMIDI/PiPController.swift"; sourceTree = "<group>"; };
+		D05D4D0EE6D04F0ACE294E5B /* GlassTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme/GlassTheme.swift"; sourceTree = "<group>"; };
+		E908EB0B67DBD543091B46AE /* CloudPianoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/CloudPianoApp.swift"; sourceTree = "<group>"; };
+		25BF248442A905E5F96D3ABA /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/RootTabView.swift"; sourceTree = "<group>"; };
+		34B6040167EAD5B7C3321B2F /* OverviewTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/OverviewTabView.swift"; sourceTree = "<group>"; };
+		87731194842887C93D9905DE /* LibraryTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/LibraryTabView.swift"; sourceTree = "<group>"; };
+		02F3A1B6B2AC9D2B5DDEB75F /* StudioTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/StudioTabView.swift"; sourceTree = "<group>"; };
+		7BC452AFD4B51A51DAAA43A1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/SettingsView.swift"; sourceTree = "<group>"; };
+		528F839AA448D9B54B7E72B1 /* native_crypto.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NativeCore/native_crypto.h"; sourceTree = "<group>"; };
+		DBFBE7A33CBFC18B648D0FA7 /* native_vault_data.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NativeCore/native_vault_data.h"; sourceTree = "<group>"; };
+		0BFD8C3AD72025A0F1F71742 /* cp_core.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NativeCore/cp_core.h"; sourceTree = "<group>"; };
+		C8E1573F1D61AF71F5DDB30B /* CloudPiano-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CloudPiano-Bridging-Header.h"; sourceTree = "<group>"; };
+		A80C04A8DE191EFF54231CD4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		0C568C538A97695F61DCE2F3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		06D32498388D425F22931438 /* README_RESOURCES.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Resources/README_RESOURCES.txt"; sourceTree = "<group>"; };
+		B8F629CF77BB0B844AFE6FAB /* index.bin */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Resources/index.bin"; sourceTree = "<group>"; };
+		2EFEFEDB0C075A0D82D76DBA /* scores.qdz */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Resources/scores.qdz"; sourceTree = "<group>"; };
+		4AB7563A0A8027EED32570A2 /* CoreMIDI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "CoreMIDI.framework"; path = "System/Library/Frameworks/CoreMIDI.framework"; sourceTree = SDKROOT; };
+		A07F6C3E439A3B7059ED9D60 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "AVFoundation.framework"; path = "System/Library/Frameworks/AVFoundation.framework"; sourceTree = SDKROOT; };
+		673BCDABA38BD17D06C6D9FF /* AVKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "AVKit.framework"; path = "System/Library/Frameworks/AVKit.framework"; sourceTree = SDKROOT; };
+		133F11D8F89C1F42E2A07D02 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "CoreMedia.framework"; path = "System/Library/Frameworks/CoreMedia.framework"; sourceTree = SDKROOT; };
+		240622B751E28131F6F623AC /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "CoreVideo.framework"; path = "System/Library/Frameworks/CoreVideo.framework"; sourceTree = SDKROOT; };
+		5B52662CA2A1BBFB7DB99AB8 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "MediaPlayer.framework"; path = "System/Library/Frameworks/MediaPlayer.framework"; sourceTree = SDKROOT; };
+		B7B5544B4DC8EB646E7C3DE9 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.text-based-dylib-definition; name = "libz.tbd"; path = "usr/lib/libz.tbd"; sourceTree = SDKROOT; };
+		A802F398D810872E35B7CFFD /* CloudPiano.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CloudPiano.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EC981767C62EA833B107403F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA0ECD3A8024A46DE6511527 /* CoreMIDI.framework in Frameworks */,
+				7F094FFCE6E5D4E2A7B1114F /* AVFoundation.framework in Frameworks */,
+				38166714C1DB1B10B1D3F555 /* AVKit.framework in Frameworks */,
+				4E2A5EAC15080E215E671946 /* CoreMedia.framework in Frameworks */,
+				8881989DA15589167E8C6EC7 /* CoreVideo.framework in Frameworks */,
+				9C7E49DCAE882A8557F3F854 /* MediaPlayer.framework in Frameworks */,
+				2F27DC8B9F4B0E1A37E77AFD /* libz.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3C9D7F1ECE6B1C2C05B9A223 = {
+			isa = PBXGroup;
+			children = (
+				FDBDEEC77EA1DB023A30F615 /* CloudPiano */,
+				004036F861A043F4DFC8035E /* Frameworks */,
+				5ADE8A4128725EB9150C196B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FDBDEEC77EA1DB023A30F615 /* CloudPiano */ = {
+			isa = PBXGroup;
+			children = (
+				17B48882D2ED798690D32E90 /* native_crypto.c */,
+				B03D027B98E998CA70ECF0EF /* cp_core.c */,
+				BC45DE347E61AAE604BA2588 /* Song.swift */,
+				1AC60433D239CD9838B4309B /* AppConfig.swift */,
+				72C987F31C9251E0A36C6F1D /* QdpEncoder.swift */,
+				E1D7033D4D246615D05404AD /* ScoreLib.swift */,
+				9709DC23EC25EC8287765BC8 /* OssClient.swift */,
+				C500D6B9810851430D0C26CD /* LibraryUpdater.swift */,
+				6E832703BFFEE8255EE9C396 /* MidiEngine.swift */,
+				A6DF977F8842BD2B05B5919F /* PlayerEngine.swift */,
+				046B259B5A55E0FA9DF159AC /* PiPController.swift */,
+				D05D4D0EE6D04F0ACE294E5B /* GlassTheme.swift */,
+				E908EB0B67DBD543091B46AE /* CloudPianoApp.swift */,
+				25BF248442A905E5F96D3ABA /* RootTabView.swift */,
+				34B6040167EAD5B7C3321B2F /* OverviewTabView.swift */,
+				87731194842887C93D9905DE /* LibraryTabView.swift */,
+				02F3A1B6B2AC9D2B5DDEB75F /* StudioTabView.swift */,
+				7BC452AFD4B51A51DAAA43A1 /* SettingsView.swift */,
+				528F839AA448D9B54B7E72B1 /* native_crypto.h */,
+				DBFBE7A33CBFC18B648D0FA7 /* native_vault_data.h */,
+				0BFD8C3AD72025A0F1F71742 /* cp_core.h */,
+				C8E1573F1D61AF71F5DDB30B /* CloudPiano-Bridging-Header.h */,
+				A80C04A8DE191EFF54231CD4 /* Info.plist */,
+				0C568C538A97695F61DCE2F3 /* Assets.xcassets */,
+				06D32498388D425F22931438 /* README_RESOURCES.txt */,
+				B8F629CF77BB0B844AFE6FAB /* index.bin */,
+				2EFEFEDB0C075A0D82D76DBA /* scores.qdz */,
+			);
+			path = CloudPiano;
+			sourceTree = "<group>";
+		};
+		004036F861A043F4DFC8035E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4AB7563A0A8027EED32570A2 /* CoreMIDI.framework */,
+				A07F6C3E439A3B7059ED9D60 /* AVFoundation.framework */,
+				673BCDABA38BD17D06C6D9FF /* AVKit.framework */,
+				133F11D8F89C1F42E2A07D02 /* CoreMedia.framework */,
+				240622B751E28131F6F623AC /* CoreVideo.framework */,
+				5B52662CA2A1BBFB7DB99AB8 /* MediaPlayer.framework */,
+				B7B5544B4DC8EB646E7C3DE9 /* libz.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5ADE8A4128725EB9150C196B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A802F398D810872E35B7CFFD /* CloudPiano.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C6AF22A7390F59CEF6697B9F /* CloudPiano */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1E2404B17E125DA37EB09AE1 /* Build configuration list for PBXNativeTarget "CloudPiano" */;
+			buildPhases = (
+				CD691BBBE993DA89463DFB43 /* Sources */,
+				EC981767C62EA833B107403F /* Frameworks */,
+				984AA73C6A3518E356174B49 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CloudPiano;
+			productName = CloudPiano;
+			productReference = A802F398D810872E35B7CFFD /* CloudPiano.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		16EEAF57BAFC2A41CAB7C99A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = ABB93FBCC15575B117D00B01 /* Build configuration list for PBXProject "CloudPiano" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				zh_CN,
+				en,
+				Base,
+			);
+			mainGroup = 3C9D7F1ECE6B1C2C05B9A223;
+			productRefGroup = 5ADE8A4128725EB9150C196B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C6AF22A7390F59CEF6697B9F /* CloudPiano */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		984AA73C6A3518E356174B49 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0570CC1ED52199906C60566B /* Assets.xcassets in Resources */,
+				A4CFCA9821AEABA21580D4AC /* README_RESOURCES.txt in Resources */,
+				0DBC921BB9EF6DE31D114751 /* index.bin in Resources */,
+				45D4AA670BCB807B0654B06B /* scores.qdz in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CD691BBBE993DA89463DFB43 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA611D5030F33E5F540B26F2 /* native_crypto.c in Sources */,
+				34264BD8986B39F2A6233F3C /* cp_core.c in Sources */,
+				882D05803F269D4B125DD16C /* Song.swift in Sources */,
+				085AC1C1CE806907FDF10E9A /* AppConfig.swift in Sources */,
+				D9ED55F0319743F5D848909E /* QdpEncoder.swift in Sources */,
+				35237F4FC560A794F5A836DD /* ScoreLib.swift in Sources */,
+				6DE2F9ADA0D38835996BC5FF /* OssClient.swift in Sources */,
+				31660B69B963A53D8A1AA4D0 /* LibraryUpdater.swift in Sources */,
+				04F29C0E1427D5064E47AADE /* MidiEngine.swift in Sources */,
+				E4577682B0B1406DDC7D42A7 /* PlayerEngine.swift in Sources */,
+				9EF9A6054A94DDC9FEF41B3F /* PiPController.swift in Sources */,
+				0FAFB0F71F556355CD978895 /* GlassTheme.swift in Sources */,
+				E0C46049CD1F7B0CCF5BEF52 /* CloudPianoApp.swift in Sources */,
+				00FC5F6B98C988FEEDE974E9 /* RootTabView.swift in Sources */,
+				DEC28AEC56A0E347A3ED9A8D /* OverviewTabView.swift in Sources */,
+				25397555DA1E7C6D7266AD09 /* LibraryTabView.swift in Sources */,
+				646D875F7613B6F84236057F /* StudioTabView.swift in Sources */,
+				AB6F90CCA4BDF02F0DD2FE42 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		DA925284BA893A0B7CD58824 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		DE0782D262A66EE774C897C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F965D2CE53D301BC2ECDC338 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 144;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CloudPiano/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.4.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.db.cloudpiano;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "CloudPiano/CloudPiano-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C6E1AE4C25612BF32758BFC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 144;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CloudPiano/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.4.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.db.cloudpiano;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "CloudPiano/CloudPiano-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		ABB93FBCC15575B117D00B01 /* Build configuration list for PBXProject "CloudPiano" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA925284BA893A0B7CD58824 /* Debug */,
+				DE0782D262A66EE774C897C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1E2404B17E125DA37EB09AE1 /* Build configuration list for PBXNativeTarget "CloudPiano" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F965D2CE53D301BC2ECDC338 /* Debug */,
+				C6E1AE4C25612BF32758BFC1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 16EEAF57BAFC2A41CAB7C99A /* Project object */;
+}

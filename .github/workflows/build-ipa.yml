@@ -1,0 +1,157 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "PRODUCT_BUNDLE_IDENTIFIER（留空用工程默认 com.db.cloudpiano）"
+        required: false
+        default: ""
+      app_version:
+        description: "MARKETING_VERSION，例如 1.4.4（留空用工程默认）"
+        required: false
+        default: ""
+      build_number:
+        description: "CURRENT_PROJECT_VERSION，例如 144（留空用工程默认）"
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: 打包未签名 IPA (arm64)
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      APP_NAME: CloudPiano
+      TARGET_NAME: CloudPiano
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 环境信息
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos || true
+          sw_vers
+
+      - name: 读取版本号
+        id: ver
+        run: |
+          set -euo pipefail
+          PLIST="CloudPiano/Info.plist"
+          VERSION="${{ inputs.app_version }}"
+          BUILD="${{ inputs.build_number }}"
+          [ -n "$VERSION" ] || VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PLIST")
+          [ -n "$BUILD" ] || BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$PLIST")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "build=$BUILD" >> "$GITHUB_OUTPUT"
+          echo "版本: $VERSION ($BUILD)"
+
+      - name: 编译 Release（关闭签名）
+        env:
+          BUNDLE_ID: ${{ inputs.bundle_id }}
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+          BUILD_NUMBER: ${{ steps.ver.outputs.build }}
+        run: |
+          set -euo pipefail
+          EXTRA=()
+          if [ -n "${BUNDLE_ID:-}" ]; then
+            EXTRA+=("PRODUCT_BUNDLE_IDENTIFIER=$BUNDLE_ID")
+          fi
+          xcodebuild \
+            -project CloudPiano.xcodeproj \
+            -target "$TARGET_NAME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_ENTITLEMENTS="" \
+            MARKETING_VERSION="$APP_VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            ${EXTRA[@]+"${EXTRA[@]}"}
+
+      - name: 打包成 IPA
+        id: pkg
+        env:
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+          BUILD_NUMBER: ${{ steps.ver.outputs.build }}
+        run: |
+          set -euo pipefail
+          APP_DIR=$(find build -type d -name "${APP_NAME}.app" | head -n1)
+          if [ -z "$APP_DIR" ]; then
+            echo "::error::未找到 ${APP_NAME}.app"
+            find build -maxdepth 6 -type d -name "*.app" || true
+            exit 1
+          fi
+          echo "APP_DIR=$APP_DIR"
+          lipo -archs "${APP_DIR}/${APP_NAME}" || true
+
+          rm -rf Payload out
+          mkdir -p Payload out
+          cp -R "$APP_DIR" Payload/
+          # 去掉扩展属性，避免解压后出现 __MACOSX 垃圾
+          xattr -cr Payload/"${APP_NAME}.app" || true
+          IPA="out/${APP_NAME}-${APP_VERSION}-${BUILD_NUMBER}-unsigned.ipa"
+          zip -qry "$IPA" Payload
+          rm -rf Payload
+
+          echo "ipa=$IPA" >> "$GITHUB_OUTPUT"
+          ls -lh "$IPA"
+          unzip -l "$IPA" | head -20
+          echo "### 产物: $(basename "$IPA") ($(du -h "$IPA" | cut -f1))" >> "$GITHUB_STEP_SUMMARY"
+          echo "签名状态: **未签名**（需用爱思助手 / 轻松签 / Sideloadly / AltStore 自签后安装）" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 校验 IPA 内容
+        env:
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+          BUILD_NUMBER: ${{ steps.ver.outputs.build }}
+        run: |
+          set -euo pipefail
+          IPA="out/${APP_NAME}-${APP_VERSION}-${BUILD_NUMBER}-unsigned.ipa"
+          rm -rf /tmp/verify && mkdir -p /tmp/verify
+          unzip -q "$IPA" -d /tmp/verify
+          BIN="/tmp/verify/Payload/${APP_NAME}.app/${APP_NAME}"
+          test -f "$BIN" || { echo "::error::IPA 内缺少主二进制"; exit 1; }
+          echo "架构: $(lipo -archs "$BIN")"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "/tmp/verify/Payload/${APP_NAME}.app/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "/tmp/verify/Payload/${APP_NAME}.app/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "/tmp/verify/Payload/${APP_NAME}.app/Info.plist"
+          echo "内置资源:"
+          ls -lh /tmp/verify/Payload/"${APP_NAME}".app | grep -Ei "index.bin|scores.qdz" || echo "（未打包内置曲库）"
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: CloudPiano-${{ steps.ver.outputs.version }}-unsigned-ipa
+          path: out/*.ipa
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: 发布 Release（仅 tag 触发）
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+          BUILD_NUMBER: ${{ steps.ver.outputs.build }}
+        run: |
+          set -euo pipefail
+          IPA="out/${APP_NAME}-${APP_VERSION}-${BUILD_NUMBER}-unsigned.ipa"
+          gh release create "$GITHUB_REF_NAME" "$IPA" \
+            --title "CloudPiano iOS ${APP_VERSION} (${BUILD_NUMBER})" \
+            --notes "自动构建的未签名 IPA，需自签后安装。构建目录: ${GITHUB_SHA}" \
+            --verify-tag || gh release upload "$GITHUB_REF_NAME" "$IPA" --clobber
