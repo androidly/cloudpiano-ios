@@ -49,14 +49,18 @@ jobs:
         id: ver
         run: |
           set -euo pipefail
-          PLIST="CloudPiano/Info.plist"
+          # 以工程构建配置为准（Info.plist 里的版本号是 $(MARKETING_VERSION) / $(CURRENT_PROJECT_VERSION) 变量）
+          SETTINGS=$(xcodebuild -project CloudPiano.xcodeproj -target "$TARGET_NAME" \
+            -configuration Release -sdk iphoneos -showBuildSettings 2>/dev/null)
+          PROJ_VERSION=$(printf '%s\n' "$SETTINGS" | awk -F' = ' '/^ *MARKETING_VERSION = /{print $2; exit}')
+          PROJ_BUILD=$(printf '%s\n' "$SETTINGS" | awk -F' = ' '/^ *CURRENT_PROJECT_VERSION = /{print $2; exit}')
           VERSION="${{ inputs.app_version }}"
           BUILD="${{ inputs.build_number }}"
-          [ -n "$VERSION" ] || VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PLIST")
-          [ -n "$BUILD" ] || BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$PLIST")
+          [ -n "${VERSION:-}" ] || VERSION="${PROJ_VERSION:?读取 MARKETING_VERSION 失败}"
+          [ -n "${BUILD:-}" ] || BUILD="${PROJ_BUILD:?读取 CURRENT_PROJECT_VERSION 失败}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "build=$BUILD" >> "$GITHUB_OUTPUT"
-          echo "版本: $VERSION ($BUILD)"
+          echo "工程默认: $PROJ_VERSION ($PROJ_BUILD) → 本次使用: $VERSION ($BUILD)"
 
       - name: 编译 Release（关闭签名）
         env:
