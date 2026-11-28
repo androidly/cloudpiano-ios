@@ -12,11 +12,18 @@
 
 ## 编译与运行
 
-1. 用 Xcode 15+ 直接打开 `CloudPiano.xcodeproj`（或安装了 XcodeGen 时运行 `xcodegen generate`）。
+1. 用 Xcode 15+ 直接打开 `CloudPiano.xcodeproj`，选择共享 scheme `CloudPiano`（`CloudPiano.xcodeproj` 是唯一工程源，原先可选的 `project.yml` 已删除，避免两份配置漂移）。
 2. 在 Signing & Capabilities 中选择你的 Apple 开发者账号 / 个人免费证书，连接真机点击 Run。
-3. **内置曲库放入方式**（二选一）：
-   - 编译前：将 Android 版的 `index.bin` 与 `scores.qdz` 放到 `CloudPiano/Resources/` 目录并勾选加入 Target Membership；
-   - 安装后：通过 iOS「文件」App 直接将 `index.bin`、`scores.qdz` 拖入「我的 iPhone → 云弹琴」目录，或在 App「概览」页点击「检查更新」在线拉取。
+3. **内置曲库**：`CloudPiano/Resources/index.bin` 与 `scores.qdz` 已加入 target，打包后随 App 一起安装，无需手动配置；
+   - 需要替换/更新时：通过 iOS「文件」App 把新的 `index.bin`、`scores.qdz` 拖入「我的 iPhone → 云弹琴」目录，或在 App「概览」页点「检查更新」在线拉取。
+
+### 工程说明（可维护性相关）
+
+- **单一工程源**：`CloudPiano.xcodeproj`（手写 pbxproj）。新增源文件/资源请直接改 pbxproj 并加入对应 build phase。
+- **共享 scheme**：`CloudPiano.xcodeproj/xcshareddata/xcschemes/CloudPiano.xcscheme`，因此 `xcodebuild -scheme CloudPiano`（含 `archive`）在命令行与 CI 中都可用。
+- **App 图标**：`CloudPiano/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`（1024×1024 不透明 PNG，深浅主题通用）。图标由 `tools/make_icon.py` 生成（配色取自 `CloudPiano/Theme/GlassTheme.swift` 主题 0「极光墨青」），需要改设计时运行 `python3 tools/make_icon.py`（依赖 Python 3 + Pillow + numpy）。
+- **签名**：工程为 `CODE_SIGN_STYLE = Automatic` 且未写死 `DEVELOPMENT_TEAM`，本地真机运行请在 Xcode 的 Signing & Capabilities 里自行选择 Team；CI 一律关闭签名，产出未签名 IPA。
+- **Bundle ID**：默认 `com.db.cloudpiano`，可通过工作流输入 `bundle_id` 覆盖；自签安装时建议换成你自己账号下唯一的反域名。
 
 ## 连接钢琴 App 步骤
 

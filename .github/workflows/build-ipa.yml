@@ -50,7 +50,8 @@ jobs:
         run: |
           set -euo pipefail
           # 以工程构建配置为准（Info.plist 里的版本号是 $(MARKETING_VERSION) / $(CURRENT_PROJECT_VERSION) 变量）
-          SETTINGS=$(xcodebuild -project CloudPiano.xcodeproj -target "$TARGET_NAME" \
+          xcodebuild -list -project CloudPiano.xcodeproj
+          SETTINGS=$(xcodebuild -project CloudPiano.xcodeproj -scheme "$TARGET_NAME" \
             -configuration Release -sdk iphoneos -showBuildSettings 2>/dev/null)
           PROJ_VERSION=$(printf '%s\n' "$SETTINGS" | awk -F' = ' '/^ *MARKETING_VERSION = /{print $2; exit}')
           PROJ_BUILD=$(printf '%s\n' "$SETTINGS" | awk -F' = ' '/^ *CURRENT_PROJECT_VERSION = /{print $2; exit}')
@@ -75,8 +76,9 @@ jobs:
           fi
           xcodebuild \
             -project CloudPiano.xcodeproj \
-            -target "$TARGET_NAME" \
+            -scheme "$TARGET_NAME" \
             -configuration Release \
+            -destination 'generic/platform=iOS' \
             -sdk iphoneos \
             SYMROOT="$PWD/build" \
             OBJROOT="$PWD/build/obj" \
@@ -138,6 +140,22 @@ jobs:
           /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "/tmp/verify/Payload/${APP_NAME}.app/Info.plist"
           echo "内置资源:"
           ls -lh /tmp/verify/Payload/"${APP_NAME}".app | grep -Ei "index.bin|scores.qdz" || echo "（未打包内置曲库）"
+
+      - name: 校验图标
+        run: |
+          set -euo pipefail
+          APP_DIR="/tmp/verify/Payload/${APP_NAME}.app"
+          test -d "$APP_DIR" || { echo "::error::未找到解压后的 .app"; exit 1; }
+          CAR="${APP_DIR}/Assets.car"
+          if [ ! -s "$CAR" ]; then
+            echo "::error::缺少 Assets.car（AppIcon 未被 actool 编译进包）"
+            ls -la "$APP_DIR"
+            exit 1
+          fi
+          echo "Assets.car = $(du -h "$CAR" | cut -f1)"
+          PLIST="${APP_DIR}/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIcons" "$PLIST" | head -20
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIcons~ipad" "$PLIST" | head -20
 
       - name: 上传产物
         uses: actions/upload-artifact@v4

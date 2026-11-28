@@ -220,10 +220,12 @@ struct LibraryTabView: View {
                                 }
                             }
                             quickNavBtn("arrow.up.to.line", pal: pal) {
-                                withAnimation { proxy.scrollTo(items.first!.id, anchor: .top) }
+                                guard let first = items.first else { return }
+                                withAnimation { proxy.scrollTo(first.id, anchor: .top) }
                             }
                             quickNavBtn("arrow.down.to.line", pal: pal) {
-                                withAnimation { proxy.scrollTo(items.last!.id, anchor: .bottom) }
+                                guard let last = items.last else { return }
+                                withAnimation { proxy.scrollTo(last.id, anchor: .bottom) }
                             }
                         }
                         .padding(.trailing, 16)

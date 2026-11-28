@@ -51,6 +51,14 @@ final class PlayerEngine: ObservableObject {
 
     // MARK: - 曲库加载与队列管理
 
+    deinit {
+        // 兜底：确保倒计时定时器与 C 调度线程都在实例释放前停掉。
+        // 正常路径由 stop()/play() 负责，这里防的是异常销毁顺序导致的悬垂回调。
+        countdownTimer?.invalidate()
+        countdownTimer = nil
+        stopNativeSync()
+    }
+
     func loadLibrary() {
         loadingLibrary = true
         worker.async { [weak self] in
@@ -281,10 +289,11 @@ final class PlayerEngine: ObservableObject {
         updateNowPlaying()
 
         let latencyUs = Int64(AppConfig.shared.latencyMs) * 1000
-        let selfPtr = Unmanaged.passUnretained(self).toOpaque()
 
         worker.async { [weak self] in
             guard let self = self else { return }
+            // 指针在确认 self 强持有之后再取，避免把可能已释放的实例指针交给 C 调度线程
+            let selfPtr = Unmanaged.passUnretained(self).toOpaque()
             self.stopNativeSync()
             guard self.loadGen == gen else { return }
 
